@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm Restaurant Color Palette */
+    --background: 40 30% 97%;
+    --foreground: 20 15% 15%;
+
+    --card: 40 25% 95%;
+    --card-foreground: 20 15% 15%;
+
+    --popover: 40 30% 97%;
+    --popover-foreground: 20 15% 15%;
+
+    /* Deep Burgundy/Wine Red - Primary */
+    --primary: 350 65% 28%;
+    --primary-foreground: 40 30% 97%;
+
+    /* Warm Olive - Secondary */
+    --secondary: 80 25% 35%;
+    --secondary-foreground: 40 30% 97%;
+
+    /* Warm Muted Tones */
+    --muted: 35 20% 90%;
+    --muted-foreground: 20 10% 45%;
+
+    /* Golden Accent */
+    --accent: 38 70% 50%;
+    --accent-foreground: 20 15% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 35 20% 85%;
+    --input: 35 20% 85%;
+    --ring: 350 65% 28%;
+
+    --radius: 0.5rem;
+
+    /* Custom Restaurant Variables */
+    --cream: 40 35% 94%;
+    --charcoal: 20 15% 15%;
+    --olive: 80 25% 35%;
+    --gold: 38 70% 50%;
+    --burgundy: 350 65% 28%;
+    --warm-brown: 25 30% 25%;
+    
+    /* Gradients */
+    --gradient-warm: linear-gradient(135deg, hsl(350 65% 28%), hsl(25 30% 25%));
+    --gradient-gold: linear-gradient(135deg, hsl(38 70% 50%), hsl(35 60% 40%));
+    --gradient-overlay: linear-gradient(180deg, hsla(20, 15%, 15%, 0.3), hsla(20, 15%, 15%, 0.7));
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsla(20, 15%, 15%, 0.1);
+    --shadow-warm: 0 10px 40px -10px hsla(350, 65%, 28%, 0.2);
+    --shadow-elevated: 0 20px 50px -15px hsla(20, 15%, 15%, 0.15);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 20 15% 10%;
+    --foreground: 40 30% 95%;
+
+    --card: 20 15% 12%;
+    --card-foreground: 40 30% 95%;
+
+    --popover: 20 15% 10%;
+    --popover-foreground: 40 30% 95%;
+
+    --primary: 350 55% 45%;
+    --primary-foreground: 40 30% 97%;
+
+    --secondary: 80 20% 25%;
+    --secondary-foreground: 40 30% 95%;
+
+    --muted: 20 15% 18%;
+    --muted-foreground: 35 15% 60%;
+
+    --accent: 38 60% 45%;
+    --accent-foreground: 40 30% 95%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 20 15% 20%;
+    --input: 20 15% 20%;
+    --ring: 350 55% 45%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Lato', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-6 py-16 md:px-12 md:py-24 lg:px-20 lg:py-32;
+  }
+
+  .container-restaurant {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .heading-display {
+    @apply text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .heading-section {
+    @apply text-3xl md:text-4xl lg:text-5xl font-medium;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .heading-card {
+    @apply text-xl md:text-2xl font-medium;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .text-body {
+    @apply text-base md:text-lg leading-relaxed;
+    font-family: 'Lato', sans-serif;
+  }
+
+  .text-body-sm {
+    @apply text-sm md:text-base leading-relaxed;
+    font-family: 'Lato', sans-serif;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-4 bg-primary text-primary-foreground font-medium tracking-wide uppercase text-sm transition-all duration-300 hover:opacity-90;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-8 py-4 border-2 border-current font-medium tracking-wide uppercase text-sm transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:border-primary;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center px-8 py-4 font-medium tracking-wide uppercase text-sm transition-all duration-300;
+    background: linear-gradient(135deg, hsl(38 70% 50%), hsl(35 60% 40%));
+    color: hsl(20 15% 15%);
+  }
+
+  .btn-gold:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+  }
+
+  .divider-gold {
+    @apply w-16 h-0.5 mx-auto;
+    background: linear-gradient(90deg, transparent, hsl(38 70% 50%), transparent);
+  }
+
+  .card-dish {
+    @apply bg-card rounded-lg overflow-hidden transition-all duration-500;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .card-dish:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .overlay-dark {
+    background: linear-gradient(180deg, hsla(20, 15%, 10%, 0.2), hsla(20, 15%, 10%, 0.75));
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, hsl(38 70% 55%), hsl(35 80% 65%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fadeUp 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+}
